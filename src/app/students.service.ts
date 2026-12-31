@@ -4,9 +4,10 @@ import { API_BASE_URL } from './api.config';
 
 export interface Student {
   id?: number;
-  fullName: string;
+  name: string;
   email?: string;
-  phone?: string;
+  phone: string;
+  major?: string;
 }
 
 @Injectable({ providedIn: 'root' })

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Enrollment, EnrollmentsService } from './enrollments.service';
@@ -17,7 +17,7 @@ import { Course, CoursesService } from './courses.service';
         <select [(ngModel)]="studentId" name="studentId" required style="padding:8px;flex:1;min-width:200px">
           <option [ngValue]="0" disabled>اختر الطالب</option>
           @for (s of students; track s.id) {
-            <option [ngValue]="s.id">{{ s.fullName }}</option>
+            <option [ngValue]="s.id">{{ s.name }}</option>
           }
         </select>
 
@@ -28,7 +28,9 @@ import { Course, CoursesService } from './courses.service';
           }
         </select>
 
-        <button type="submit" style="padding:8px 14px">تسجيل</button>
+        <button type="submit" [disabled]="loading || !studentId || !courseId" style="padding:8px 14px">
+          تسجيل
+        </button>
       </form>
 
       @if (error) {
@@ -51,11 +53,15 @@ import { Course, CoursesService } from './courses.service';
               <td>{{ e.courseTitle || ('#' + e.courseId) }}</td>
               <td>{{ e.enrolledAt ? (e.enrolledAt | date:'shortDate') : '-' }}</td>
               <td>
-                <button (click)="remove(e.id!)">إلغاء التسجيل</button>
+                <button (click)="remove(e.id!)" [disabled]="loading">إلغاء التسجيل</button>
               </td>
             </tr>
           } @empty {
-            <tr><td colspan="4" align="center">لا توجد تسجيلات بعد</td></tr>
+            <tr>
+              <td colspan="4" align="center">
+                {{ loading ? 'جاري التحميل...' : 'لا توجد تسجيلات بعد' }}
+              </td>
+            </tr>
           }
         </tbody>
       </table>
@@ -66,6 +72,7 @@ export class EnrollmentsComponent implements OnInit {
   private enrollmentsService = inject(EnrollmentsService);
   private studentsService = inject(StudentsService);
   private coursesService = inject(CoursesService);
+  private cdr = inject(ChangeDetectorRef);
 
   enrollments: Enrollment[] = [];
   students: Student[] = [];
@@ -74,6 +81,7 @@ export class EnrollmentsComponent implements OnInit {
   studentId = 0;
   courseId = 0;
   error = '';
+  loading = false;
 
   ngOnInit() {
     this.loadLookups();
@@ -82,25 +90,52 @@ export class EnrollmentsComponent implements OnInit {
 
   loadLookups() {
     this.studentsService.getAll().subscribe({
-      next: (data) => (this.students = data),
-      error: () => (this.error = 'تعذر تحميل قائمة الطلاب'),
+      next: (data) => {
+        this.students = data ?? [];
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Students lookup error:', err);
+        this.error = 'تعذر تحميل قائمة الطلاب';
+        this.cdr.detectChanges();
+      },
     });
+
     this.coursesService.getAll().subscribe({
-      next: (data) => (this.courses = data),
-      error: () => (this.error = 'تعذر تحميل قائمة الدورات'),
+      next: (data) => {
+        this.courses = data ?? [];
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Courses lookup error:', err);
+        this.error = 'تعذر تحميل قائمة الدورات';
+        this.cdr.detectChanges();
+      },
     });
   }
 
   loadEnrollments() {
+    this.loading = true;
     this.error = '';
+
     this.enrollmentsService.getAll().subscribe({
-      next: (data) => (this.enrollments = data),
-      error: () => (this.error = 'تعذر تحميل التسجيلات'),
+      next: (data) => {
+        this.enrollments = data ?? [];
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Enrollments load error:', err);
+        this.error = 'تعذر تحميل التسجيلات';
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
     });
   }
 
   add() {
     if (!this.studentId || !this.courseId) return;
+    this.loading = true;
     this.error = '';
 
     this.enrollmentsService
@@ -111,14 +146,27 @@ export class EnrollmentsComponent implements OnInit {
           this.courseId = 0;
           this.loadEnrollments();
         },
-        error: () => (this.error = 'فشل تسجيل الطالب في الدورة'),
+        error: (err) => {
+          console.error('Enrollment create error:', err);
+          this.error = 'فشل تسجيل الطالب في الدورة';
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
       });
   }
 
   remove(id: number) {
+    this.loading = true;
+    this.error = '';
+
     this.enrollmentsService.delete(id).subscribe({
       next: () => this.loadEnrollments(),
-      error: () => (this.error = 'فشل إلغاء التسجيل'),
+      error: (err) => {
+        console.error('Enrollment delete error:', err);
+        this.error = 'فشل إلغاء التسجيل';
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
     });
   }
 }

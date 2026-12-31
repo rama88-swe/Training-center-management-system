@@ -12,9 +12,9 @@ import { Student, StudentsService } from './students.service';
       <h2>الطلاب</h2>
 
       <form (ngSubmit)="save()" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
-        <input [(ngModel)]="form.fullName" name="fullName" placeholder="الاسم الكامل" required style="padding:8px;flex:1;min-width:180px" />
+        <input [(ngModel)]="form.name" name="name" placeholder="الاسم الكامل" required style="padding:8px;flex:1;min-width:180px" />
         <input type="email" [(ngModel)]="form.email" name="email" placeholder="البريد الإلكتروني" style="padding:8px;flex:1;min-width:180px" />
-        <input [(ngModel)]="form.phone" name="phone" placeholder="رقم الهاتف" style="padding:8px;flex:1;min-width:150px" />
+        <input [(ngModel)]="form.major" name="major" placeholder="رقم الهاتف" style="padding:8px;flex:1;min-width:150px" />
         <button type="submit" style="padding:8px 14px">{{ editingId ? 'تحديث' : 'إضافة' }}</button>
         @if (editingId) {
           <button type="button" (click)="reset()" style="padding:8px 14px">إلغاء</button>
@@ -37,9 +37,9 @@ import { Student, StudentsService } from './students.service';
         <tbody>
           @for (s of students; track s.id) {
             <tr>
-              <td>{{ s.fullName }}</td>
+              <td>{{ s.name }}</td>
               <td>{{ s.email || '-' }}</td>
-              <td>{{ s.phone || '-' }}</td>
+              <td>{{ s.major || '-' }}</td>
               <td>
                 <button (click)="startEdit(s)">تعديل</button>
                 <button (click)="remove(s.id!)" style="margin-inline-start:6px">حذف</button>
@@ -57,7 +57,7 @@ export class StudentsComponent implements OnInit {
   private service = inject(StudentsService);
 
   students: Student[] = [];
-  form: Student = { fullName: '', email: '', phone: '' };
+  form: Student = { name: '', email: '', major: '', phone: '' };
   editingId: number | null = null;
   error = '';
 
@@ -74,7 +74,7 @@ export class StudentsComponent implements OnInit {
   }
 
   save() {
-    if (!this.form.fullName.trim()) return;
+    if (!this.form.name.trim()) return;
     this.error = '';
 
     if (this.editingId !== null) {
@@ -98,8 +98,12 @@ export class StudentsComponent implements OnInit {
 
   startEdit(s: Student) {
     this.editingId = s.id ?? null;
-    this.form = { fullName: s.fullName, email: s.email ?? '', phone: s.phone ?? '' };
-  }
+this.form = {
+  name: s.name,
+  email: s.email ?? '',
+  phone: s.phone ?? '',
+  major: s.major ?? ''
+};  }
 
   remove(id: number) {
     this.service.delete(id).subscribe({
@@ -109,7 +113,13 @@ export class StudentsComponent implements OnInit {
   }
 
   reset() {
-    this.editingId = null;
-    this.form = { fullName: '', email: '', phone: '' };
-  }
+  this.editingId = null;
+  this.form = {
+    name: '',
+    email: '',
+    phone: '',
+    major: ''
+  };
+}
+
 }

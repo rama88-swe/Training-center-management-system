@@ -12,9 +12,9 @@ import { Instructor, InstructorsService } from './instructors.service';
       <h2>المدربون</h2>
 
       <form (ngSubmit)="save()" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
-        <input [(ngModel)]="form.fullName" name="fullName" placeholder="الاسم الكامل" required style="padding:8px;flex:1;min-width:180px" />
+        <input [(ngModel)]="form.name" name="name" placeholder="الاسم الكامل" required style="padding:8px;flex:1;min-width:180px" />
         <input type="email" [(ngModel)]="form.email" name="email" placeholder="البريد الإلكتروني" style="padding:8px;flex:1;min-width:180px" />
-        <input [(ngModel)]="form.specialty" name="specialty" placeholder="التخصص" style="padding:8px;flex:1;min-width:160px" />
+        <input [(ngModel)]="form.specialization" name="specialization" placeholder="التخصص" style="padding:8px;flex:1;min-width:160px" />
         <button type="submit" style="padding:8px 14px">{{ editingId ? 'تحديث' : 'إضافة' }}</button>
         @if (editingId) {
           <button type="button" (click)="reset()" style="padding:8px 14px">إلغاء</button>
@@ -37,9 +37,9 @@ import { Instructor, InstructorsService } from './instructors.service';
         <tbody>
           @for (i of instructors; track i.id) {
             <tr>
-              <td>{{ i.fullName }}</td>
+              <td>{{ i.name }}</td>
               <td>{{ i.email || '-' }}</td>
-              <td>{{ i.specialty || '-' }}</td>
+              <td>{{ i.specialization || '-' }}</td>
               <td>
                 <button (click)="startEdit(i)">تعديل</button>
                 <button (click)="remove(i.id!)" style="margin-inline-start:6px">حذف</button>
@@ -57,7 +57,7 @@ export class InstructorsComponent implements OnInit {
   private service = inject(InstructorsService);
 
   instructors: Instructor[] = [];
-  form: Instructor = { fullName: '', email: '', specialty: '' };
+  form: Instructor = { name: '', email: '', specialization: '' };
   editingId: number | null = null;
   error = '';
 
@@ -74,7 +74,7 @@ export class InstructorsComponent implements OnInit {
   }
 
   save() {
-    if (!this.form.fullName.trim()) return;
+    if (!this.form.name.trim()) return;
     this.error = '';
 
     if (this.editingId !== null) {
@@ -98,7 +98,7 @@ export class InstructorsComponent implements OnInit {
 
   startEdit(i: Instructor) {
     this.editingId = i.id ?? null;
-    this.form = { fullName: i.fullName, email: i.email ?? '', specialty: i.specialty ?? '' };
+    this.form = { name: i.name, email: i.email ?? '', specialization: i.specialization ?? '' };
   }
 
   remove(id: number) {
@@ -110,6 +110,6 @@ export class InstructorsComponent implements OnInit {
 
   reset() {
     this.editingId = null;
-    this.form = { fullName: '', email: '', specialty: '' };
+    this.form = { name: '', email: '', specialization: '' };
   }
 }
