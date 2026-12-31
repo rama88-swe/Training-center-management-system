@@ -1,1 +1,328 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Google Fonts: Cairo & Rubik ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+/* ===== Global Reset & Colors ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+    --primary: #5c258d;
+    /* بنفسجي ملكي غامق */
+    --primary-hover: #4a1d72;
+    --secondary: #7c3aed;
+    /* بنفسجي لافندر حيوي */
+    --secondary-light: #f3e8ff;
+    /* خلفية لافندر ناعمة جداً */
+    --accent: #a78bfa;
+    /* لافندر فاتح */
+    --bg-main: #faf8fe;
+    /* خلفية هادئة مائلة للبنفسجي الفاتح */
+    --text-dark: #2d1e44;
+    /* نص غامق متناسق مع البنفسجي */
+    --border-color: #e9d5ff;
+    /* حدود لافندر ناعمة */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    direction: rtl;
+    line-height: 1.6;
+    padding: 0;
+}
+
+
+/* ===== Navbar (شريط التنقل العلوي) ===== */
+
+nav {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(92, 37, 141, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--accent);
+}
+
+
+/* شعار الموقع والاسم */
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.nav-brand img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #f3e8ff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ===== الحاوية الرئيسية ===== */
+
+main,
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(92, 37, 141, 0.04);
+    border: 1px solid var(--border-color);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* ===== النماذج (Forms) ===== */
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 20px;
+    background-color: var(--secondary-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+input,
+select,
+textarea {
+    padding: 11px 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+
+/* ===== الأزرار ===== */
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(124, 58, 237, 0.2);
+    transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(124, 58, 237, 0.3);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* زر تسجيل الخروج بالأعلى */
+
+nav button {
+    background: #ef4444 !important;
+    box-shadow: 0 3px 6px rgba(239, 68, 68, 0.2);
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+nav button:hover {
+    background: #dc2626 !important;
+}
+
+
+/* أزرار العمليات في الجداول */
+
+td button.btn-delete,
+td button:contains('حذف') {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    box-shadow: none;
+}
+
+td button.btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+td button.btn-edit,
+td button:contains('تعديل') {
+    background: #f3e8ff;
+    color: var(--secondary);
+    border: 1px solid var(--accent);
+    box-shadow: none;
+}
+
+td button.btn-edit:hover {
+    background: var(--secondary);
+    color: #ffffff;
+}
+
+
+/* ===== الجداول (Tables) ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(92, 37, 141, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+thead {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #ffffff;
+}
+
+th,
+td {
+    padding: 14px 18px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+th {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:hover {
+    background-color: var(--secondary-light);
+}
+
+td button {
+    margin-left: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+
+/* ===== شاشة تسجيل الدخول وإنشاء الحساب (Auth Card) ===== */
+
+.auth-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 36px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(92, 37, 141, 0.08);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.auth-container h2 {
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.auth-container form {
+    background: transparent;
+    border: none;
+    padding: 0;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px 16px;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.auth-link {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-link a {
+    color: var(--secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
